@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  homelab-manager:
+    build: .
+    container_name: homelab-manager
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    restart: unless-stopped
+    # Optional: Mount a volume for persistence if you add a database later
+    # volumes:
+    #   - ./data:/app/data
