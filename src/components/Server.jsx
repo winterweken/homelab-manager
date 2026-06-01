@@ -37,7 +37,8 @@ function Server({ server, onDelete, onUpdate, onAddApp, onUpdateApp, onDeleteApp
   const fetchContainerStatus = async () => {
     setLoading(true)
     try {
-      const containers = await getContainerStatus(server)
+      // Use the new API with serverId
+      const containers = await getContainerStatus(server.id)
       const statusMap = {}
       containers.forEach(container => {
         statusMap[container.name] = container
@@ -50,16 +51,16 @@ function Server({ server, onDelete, onUpdate, onAddApp, onUpdateApp, onDeleteApp
   }
 
   useEffect(() => {
-    if (server.apps.length > 0) {
+    if (server.apps && server.apps.length > 0) {
       fetchContainerStatus()
       const interval = setInterval(fetchContainerStatus, 10000)
       return () => clearInterval(interval)
     }
-  }, [server.apps.length])
+  }, [server.apps?.length, server.id])
 
   const handleContainerControl = async (containerName, action) => {
     try {
-      await controlContainer(server, containerName, action)
+      await controlContainer(server.id, containerName, action)
       setTimeout(fetchContainerStatus, 1000)
     } catch (error) {
       alert(`Failed to ${action} container: ${error.message}`)
@@ -68,7 +69,7 @@ function Server({ server, onDelete, onUpdate, onAddApp, onUpdateApp, onDeleteApp
 
   const handleStackControl = async (stackPath, action) => {
     try {
-      await controlDockerStack(server, stackPath, action)
+      await controlDockerStack(server.id, stackPath, action)
       setTimeout(fetchContainerStatus, 2000)
     } catch (error) {
       alert(`Failed to ${action} stack: ${error.message}`)

@@ -10,7 +10,7 @@ function LogViewer({ server, app, onClose }) {
   const fetchLogs = async () => {
     setLoading(true)
     try {
-      const logData = await getContainerLogs(server, app.containerName, lines)
+      const logData = await getContainerLogs(server.id, app.containerName, lines)
       setLogs(logData)
     } catch (error) {
       setLogs(`Error fetching logs: ${error.message}`)

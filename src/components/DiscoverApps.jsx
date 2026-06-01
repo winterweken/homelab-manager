@@ -12,7 +12,7 @@ function DiscoverApps({ server, onAddApps, onClose }) {
   const handleDiscover = async () => {
     setLoading(true)
     try {
-      const discoveredContainers = await getContainerStatus(server)
+      const discoveredContainers = await getContainerStatus(server.id)
       setContainers(discoveredContainers)
       setDiscovered(true)
 

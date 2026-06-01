@@ -9,7 +9,10 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3001
+      - DB_PATH=/app/data/homelab.db
+      - SESSION_SECRET=your-secret-key-change-me
+      - INITIAL_ADMIN_USER=admin
+      - INITIAL_ADMIN_PASSWORD=your-admin-password
+    volumes:
+      - ./data:/app/data
     restart: unless-stopped
-    # Optional: Mount a volume for persistence if you add a database later
-    # volumes:
-    #   - ./data:/app/data
